@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni/Alumnus PP. Modern Babussalam Agrowisata Qurany</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        body {
+            background-color: #f4fbf4;
+        }
+        nav {
+            background-color: #145a32;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .menu a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 15px;
+        }
+        .menu a:hover {
+            color: #b7e4c7;
+        }
+        .hamburger {
+            display: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        .hero {
+            background: linear-gradient(rgba(20, 90, 50, 0.85), rgba(20, 90, 50, 0.85)), url('https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1200') center/cover;
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 14px;
+        }
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 28px;
+        }
+        .btn {
+            background-color: #2d6a4f;
+            color: white;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #145a32;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        .card h3 {
+            color: #145a32;
+            margin-bottom: 12px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        button {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-simpan {
+            background-color: #145a32;
+            color: white;
+        }
+        .btn-setujui {
+            background-color: #40916c;
+            color: white;
+        }
+        .btn-tolak {
+            background-color: #e63946;
+            color: white;
+        }
+        .btn-login {
+            background-color: #145a32;
+            color: white;
+        }
+        .btn-logout {
+            background-color: #e63946;
+            color: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top:14px;
+        }
+        th, td {
+            padding:11px;
+            text-align:left;
+            border-bottom:1px solid #ddd;
+        }
+        th {
+            background-color:#145a32;
+            color:white;
+        }
+        .search-box {
+            margin-bottom:14px;
+        }
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap:14px;
+        }
+        .galeri-grid img {
+            width:100%;
+            height:190px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+        .login-box {
+            max-width: 400px;
+            margin: 80px auto;
+        }
+        footer {
+            background-color: #145a32;
+            color: white;
+            text-align: center;
+            padding: 24px;
+        }
+        @media(max-width:768px){
+            .menu {
+                display: none;
+                position: absolute;
+                top: 58px;
+                left: 0;
+                width: 100%;
+                background-color: #145a32;
+                flex-direction: column;
+                padding: 18px;
+            }
+            .menu.active {
+                display: flex;
+            }
+            .menu a {
+                margin:11px 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+            .form-grid, .galeri-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🌿 Alumni/Alumnus Babussalam</div>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+            <div class="menu" id="menuNav">
+                <a href="#beranda">Beranda</a>
+                <a href="#dataalumni">Data Alumni/Alumnus</a>
+                <a href="#daftaralumni">Daftar Alumni/Alumnus</a>
+                <a href="#galeri">Galeri</a>
+                <a href="#pengumuman">Pengumuman</a>
+                <a href="#kontak">Kontak</a>
+                <a href="#" onclick="cekLogin()">Pengelolaan</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="beranda">
+        <div>
+            <h1>🌷 Alumni/Alumnus Pondok Pesantren Modern Babussalam<br>Agrowisata Qurany</h1>
+            <p>Menjalin Silaturahmi Antar Alumni/Alumnus, Membangun Kebaikan Bersama</p>
+            <a href="#dataalumni" class="btn">Lihat Data Alumni</a>
+        </div>
+    </section>
+
+    <section class="container" id="dataalumni">
+        <h2>📋 Data Alumni/Alumnus (Telah Diverifikasi)</h2>
+        <div class="card">
+            <div class="search-box">
+                <input type="text" id="cariAlumni/Alumnus" placeholder="🔍 Cari nama / angkatan alumni/Alumnus...">
+            </div>
+            <table id="tabelAlumni/Alumnus">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Angkatan</th>
+                        <th>Tahun Lulus</th>
+                        <th>Pekerjaan</th>
+                        <th>Kota</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="container" id="daftaralumni/Alumnus">
+        <h2>📝 Formulir Pendaftaran Alumni/Alumnus</h2>
+        <div class="card">
+            <p><em>⚠️ Pendaftaran Anda akan diverifikasi oleh admin terlebih dahulu sebelum muncul di data alumni/Alumnus.</em></p>
+            <br>
+            <form id="formDaftarAlumni/Alumnus">
+                <div class="form-grid">
+                    <div>
+                        <label>Nama Lengkap</label><br>
+                        <input type="text" id="namaDaftar" required>
+                    </div>
+                    <div>
+                        <label>Angkatan</label><br>
+                        <input type="text" id="angkatanDaftar" required>
+                    </div>
+                    <div>
+                        <label>Tahun Lulus</label><br>
+                        <input type="number" id="tahunLulusDaftar">
+                    </div>
+                    <div>
+                        <label>Pekerjaan Saat Ini</label><br>
+                        <input type="text" id="pekerjaanDaftar">
+                    </div>
+                    <div>
+                        <label>Kota / Tempat Tinggal</label><br>
+                        <input type="text" id="kotaDaftar">
+                    </div>
+                    <div>
+                        <label>Kontak / WhatsApp</label><br>
+                        <input type="text" id="kontakDaftar">
+                    </div>
+                </div>
+                <br>
+                <button type="submit" class="btn-simpan">📩 Kirim Pendaftaran</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="container" id="galeri">
+        <h2>🖼️ Galeri Kegiatan Alumni/Alumnus</h2>
+        <div class="galeri-grid">
+            <img src="C:\Users\AL Imran\Documents\Belajar\2023\IMG-20231116-WA0056.jpg" alt="Gambar1">
+            <img src="C:\Users\AL Imran\Documents\Belajar\2023\IMG-20230421-WA0007.jpg" alt="Gambar2">
+            <img src="C:\Users\AL Imran\Documents\Belajar\2023\IMG_20230122_062701.jpg" alt="Gambar3">
+            <img src="C:\Users\AL Imran\Documents\Belajar\2024\IMG-20261124-WA0003.jpg" alt="Gambar4">
+			<img src="C:\Users\AL Imran\Documents\Belajar\2024\IMG-20261124-WA0004.jpg" alt="Gambar5">
+        </div>
+    </section>
+
+    <section class="container" id="pengumuman">
+        <h2>📢 Pengumuman & Berita</h2>
+        <div class="card">
+            <h3>Reuni Akbar Alumni Babussalam</h3>
+            <p>Insya Allah akan diadakan Reuni Akbar Alumni Pondok Pesantren Modern Babussalam pada bulan Desember 2026. Mari kita jalin kembali silaturahmi antar sesama santri lama!</p>
+            <br>
+            <h3>Program Donasi untuk Santri Kurang Mampu</h3>
+            <p>Para alumni diharapkan dapat berkontribusi untuk membantu santri yang membutuhkan di pondok. Semoga menjadi amal jariyah kita semua.</p>
+        </div>
+    </section>
+
+    <section class="container" id="kontak">
+        <h2>☎️ Kontak Ikatan Alumni</h2>
+        <div class="card">
+            <p><strong>Alamat:</strong> Pondok Pesantren Modern Babussalam, Agrowisata Qurany</p>
+            <p><strong>Ketua Ikatan Alumni:</strong> Ustadz Ikramullah</p>
+            <p><strong>WhatsApp:</strong> 0856-5656-3233</p>
+            <p><strong>Email:</strong> alumni.babussalam2004@gmail.com</p>
+        </div>
+    </section>
+
+    <!-- Halaman Login Admin -->
+    <div id="halamanLogin" class="container login-box" style="display:none;">
+        <div class="card">
+            <h2>🔐 Login Admin</h2>
+            <form id="formLogin">
+                <label>Username</label><br>
+                <input type="text" id="username" required><br><br>
+                <label>Password</label><br>
+                <input type="password" id="password" required><br><br>
+                <button type="submit" class="btn-login">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Pengelolaan Admin (Verifikasi Pendaftaran) -->
+    <div id="halamanPengelolaan" class="container" style="display:none;">
+        <div style="text-align:right; margin-bottom:20px;">
+            <button onclick="logout()" class="btn-logout">Keluar</button>
+        </div>
+        <h2>✅ Verifikasi Pendaftaran Alumni</h2>
+        <div class="card">
+            <h3>📋 Daftar Pendaftar (Belum Diverifikasi)</h3>
+            <table id="tabelPendaftar">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Angkatan</th>
+                        <th>Kota</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Ikatan Alumni/Alumnus PP. Modern Babussalam Agrowisata Qur'ani</p>
+    </footer>
+
+    <script>
+        const akunAdmin = {
+            username: "admin",
+            password: "babussalam123"
+        };
+
+        function cekLogin(){
+            const sudahLogin = localStorage.getItem('sudahLogin');
+            if(sudahLogin === "true"){
+                document.getElementById('halamanPengelolaan').style.display = "block";
+                document.getElementById('halamanLogin').style.display = "none";
+                tampilkanPendaftar();
+            }else{
+                document.getElementById('halamanLogin').style.display = "block";
+                document.getElementById('halamanPengelolaan').style.display = "none";
+            }
+        }
+
+        document.getElementById('formLogin').addEventListener('submit', function(e){
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(user === akunAdmin.username && pass === akunAdmin.password){
+                localStorage.setItem('sudahLogin', "true");
+                alert("✅ Berhasil masuk!");
+                cekLogin();
+            }else{
+                alert("❌ Username atau Password salah!");
+            }
+        })
+
+        function logout(){
+            localStorage.removeItem('sudahLogin');
+            alert("👋 Berhasil keluar!");
+            location.reload();
+        }
+
+        // Data Pendaftar (Belum Diverifikasi)
+        function ambilPendaftar(){
+            return JSON.parse(localStorage.getItem('dataPendaftar')) || [];
+        }
+        function simpanPendaftar(data){
+            localStorage.setItem('dataPendaftar', JSON.stringify(data));
+        }
+
+        // Data Alumni (Sudah Diverifikasi)
+        function ambilAlumni(){
+            return JSON.parse(localStorage.getItem('dataAlumni')) || [];
+        }
+        function simpanAlumni(data){
+            localStorage.setItem('dataAlumni', JSON.stringify(data));
+        }
+
+        // Form Pendaftaran dari Pengunjung
+        document.getElementById('formDaftarAlumni').addEventListener('submit', function(e){
+            e.preventDefault();
+            const pendaftarBaru = {
+                nama: document.getElementById('namaDaftar').value,
+                angkatan: document.getElementById('angkatanDaftar').value,
+                tahunLulus: document.getElementById('tahunLulusDaftar').value,
+                pekerjaan: document.getElementById('pekerjaanDaftar').value,
+                kota: document.getElementById('kotaDaftar').value,
+                kontak: document.getElementById('kontakDaftar').value
+            }
+            const data = ambilPendaftar();
+            data.push(pendaftarBaru);
+            simpanPendaftar(data);
+            alert("✅ Pendaftaran Anda telah terkirim! Tunggu verifikasi dari admin.");
+            document.getElementById('formDaftarAlumni').reset();
+        })
+
+        // Tampilkan Pendaftar di Halaman Admin
+        function tampilkanPendaftar(){
+            const data = ambilPendaftar();
+            const tbody = document.querySelector('#tabelPendaftar tbody');
+            tbody.innerHTML = "";
